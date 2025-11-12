@@ -3,6 +3,7 @@ import { PT_Sans } from "next/font/google";
 import "./globals.css";
 import { Toaster } from "@/components/ui/toaster";
 import { cn } from "@/lib/utils";
+import { FirebaseProvider } from "@/firebase/provider";
 
 const ptSans = PT_Sans({
   subsets: ["latin"],
@@ -29,8 +30,10 @@ export default function RootLayout({
           ptSans.variable
         )}
       >
-        {children}
-        <Toaster />
+        <FirebaseProvider>
+          {children}
+          <Toaster />
+        </FirebaseProvider>
       </body>
     </html>
   );
